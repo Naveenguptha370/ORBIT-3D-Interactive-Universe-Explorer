@@ -12,18 +12,12 @@ Thank you for contributing to ORBIT! Please follow these engineering standards.
   - `test/<topic>`
   - `docs/<topic>`
   - `chore/<topic>`
-- Use [Conventional Commits](https://www.conventionalcommits.org/):
-  - `feat: add interactive solar system`
-  - `fix: resolve mobile layout overflow`
-  - `perf: optimize planet textures`
-  - `test: add planet explorer tests`
-  - `docs: update installation guide`
+- Use [Conventional Commits](https://www.conventionalcommits.org/).
 
-## Database Policy (PostgreSQL Only)
+## Database Policy (SQLite + Prisma)
 
-- **PostgreSQL** is the exclusive database for ORBIT across development, testing, staging, and production.
-- **SQLite is strictly prohibited** (never configure SQLite as a fallback or test database).
-- All schema changes must use **Prisma Migrate** (`npx prisma migrate dev`).
+- ORBIT uses **SQLite** (`provider = "sqlite"`) managed via **Prisma Migrate** (`npx prisma migrate dev`).
+- Never commit `prisma/*.db` or `.env` files to version control.
 
 ## Verification Before Opening a PR
 
@@ -31,5 +25,6 @@ Thank you for contributing to ORBIT! Please follow these engineering standards.
 npm run format:check
 npm run typecheck
 npm run lint
+npm test
 npm run build
 ```
