@@ -52,6 +52,7 @@ The application separates concerns into four distinct layers:
 ## 3. Data Provenance & Scientific Integrity
 
 ORBIT explicitly distinguishes three categories of data in both code and UI:
+
 - **Live Astronomical Data:** Fetched from NASA APIs (APOD, NeoWs, Image Library) with live timestamps and attribution.
 - **Cached Data:** External API payloads cached in PostgreSQL (`AstronomyImage`, `AsteroidEvent`) with `source` and `retrievedAt` fields.
 - **Illustrative Simulations:** 3D planetary sizes, orbital radii, and simulation speeds in the Solar System Explorer are visually scaled for usability and clearly labeled as illustrative rather than to-scale.
@@ -61,6 +62,7 @@ ORBIT explicitly distinguishes three categories of data in both code and UI:
 ## 4. Database Schema Design (PostgreSQL)
 
 Core relational entities in `prisma/schema.prisma`:
+
 - **Authentication & User:** `User`, `Account`, `Session`, `UserPreference`
 - **Astronomical Catalog:** `Planet`, `CelestialObject`
 - **User Activity:** `Favorite`, `SavedImage`, `ExplorationHistory`, `SearchHistory`
