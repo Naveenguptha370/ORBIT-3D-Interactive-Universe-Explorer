@@ -4,6 +4,7 @@ import { Heart } from "lucide-react";
 import { getSessionUser } from "@/lib/auth/session";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { Badge } from "@/components/ui/Badge";
+import { SavedImagesList } from "@/components/dashboard/SavedImagesList";
 
 export const metadata: Metadata = {
   title: "Favorites",
@@ -23,25 +24,33 @@ export default async function FavoritesPage() {
         Bookmark planets, moons, and NASA imagery to revisit them quickly.
       </p>
 
-      <GlassPanel glow className="mt-8 p-8 text-center">
-        <Heart className="mx-auto h-8 w-8 text-purple-300" />
-        {user ? (
-          <p className="mt-3 text-sm text-slate-300">
-            Signed in as <strong>{user.email}</strong>. Explore{" "}
-            <Link href="/planets" className="text-cyan-300 hover:underline">
-              Planets
-            </Link>{" "}
-            or{" "}
-            <Link href="/discoveries" className="text-cyan-300 hover:underline">
-              Discoveries
-            </Link>{" "}
-            to add items to your PostgreSQL favorites list.
-          </p>
-        ) : (
+      {user ? (
+        <div className="mt-8 space-y-6">
+          <GlassPanel glow className="p-6">
+            <p className="text-sm text-slate-300">
+              Signed in as <strong>{user.email}</strong>. Explore{" "}
+              <Link href="/planets" className="text-cyan-300 hover:underline">
+                Planets
+              </Link>{" "}
+              or{" "}
+              <Link
+                href="/discoveries"
+                className="text-cyan-300 hover:underline"
+              >
+                Discoveries
+              </Link>{" "}
+              to add more items to your SQLite favorites collection.
+            </p>
+          </GlassPanel>
+          <SavedImagesList />
+        </div>
+      ) : (
+        <GlassPanel glow className="mt-8 p-8 text-center">
+          <Heart className="mx-auto h-8 w-8 text-purple-300" />
           <div className="mt-3 space-y-4">
             <p className="text-sm text-slate-300">
               Sign in to save favorite planets and astronomy discoveries to your
-              PostgreSQL profile.
+              SQLite profile.
             </p>
             <Link
               href="/login"
@@ -50,8 +59,8 @@ export default async function FavoritesPage() {
               Sign In to Continue
             </Link>
           </div>
-        )}
-      </GlassPanel>
+        </GlassPanel>
+      )}
     </div>
   );
 }
