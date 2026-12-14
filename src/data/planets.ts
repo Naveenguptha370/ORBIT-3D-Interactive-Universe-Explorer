@@ -1,0 +1,455 @@
+import { z } from "zod";
+
+export const atmosphereComponentSchema = z.object({
+  gas: z.string(),
+  percentage: z.string(),
+});
+
+export const notableDiscoverySchema = z.object({
+  title: z.string(),
+  year: z.string(),
+  summary: z.string(),
+});
+
+export const planetRecordSchema = z.object({
+  slug: z.string(),
+  name: z.string(),
+  orderFromSun: z.number().int().min(1).max(8),
+  category: z.enum(["Terrestrial", "Gas Giant", "Ice Giant"]),
+  tagline: z.string(),
+  description: z.string(),
+  diameterKm: z.number().positive(),
+  massKg: z.string(),
+  gravityMs2: z.number().positive(),
+  orbitalPeriodDays: z.number().positive(),
+  rotationPeriodHours: z.number(),
+  meanTempCelsius: z.number(),
+  minTempCelsius: z.number().nullable(),
+  maxTempCelsius: z.number().nullable(),
+  distanceFromSunAU: z.number().positive(),
+  distanceFromSunKm: z.number().positive(),
+  axialTiltDeg: z.number(),
+  eccentricity: z.number().min(0).max(1),
+  knownMoonsCount: z.number().int().min(0),
+  hasRings: z.boolean(),
+  atmosphere: z.array(atmosphereComponentSchema),
+  notableDiscoveries: z.array(notableDiscoverySchema),
+  accentColor: z.string(),
+  texturePath: z.string().nullable(),
+  dataSource: z.string(),
+  sourceUrl: z.string().url(),
+  // Illustrative 3D visual parameters (explicitly NOT to physical scale)
+  visualRadius: z.number().positive(),
+  visualOrbitRadius: z.number().positive(),
+  visualOrbitSpeed: z.number().positive(),
+});
+
+export type PlanetRecord = z.infer<typeof planetRecordSchema>;
+
+/**
+ * Verified planetary data sourced from NASA Planetary Fact Sheet (NSSDC).
+ * Note: `visualRadius`, `visualOrbitRadius`, and `visualOrbitSpeed` are illustrative
+ * parameters for 3D legibility and are NOT to physical scale.
+ */
+export const VERIFIED_PLANETS: PlanetRecord[] = [
+  {
+    slug: "mercury",
+    name: "Mercury",
+    orderFromSun: 1,
+    category: "Terrestrial",
+    tagline: "The Swift, Cratered Innermost World",
+    description:
+      "Mercury is the smallest planet in our solar system and the nearest to the Sun. Only slightly larger than Earth's Moon, it experiences extreme temperature swings between scorching days and freezing nights.",
+    diameterKm: 4879,
+    massKg: "3.301 × 10^23",
+    gravityMs2: 3.7,
+    orbitalPeriodDays: 87.97,
+    rotationPeriodHours: 1407.6,
+    meanTempCelsius: 167,
+    minTempCelsius: -180,
+    maxTempCelsius: 430,
+    distanceFromSunAU: 0.387,
+    distanceFromSunKm: 57909050,
+    axialTiltDeg: 0.034,
+    eccentricity: 0.2056,
+    knownMoonsCount: 0,
+    hasRings: false,
+    atmosphere: [
+      { gas: "Oxygen (exosphere)", percentage: "42%" },
+      { gas: "Sodium (exosphere)", percentage: "29%" },
+      { gas: "Hydrogen (exosphere)", percentage: "22%" },
+      { gas: "Helium (exosphere)", percentage: "6%" },
+    ],
+    notableDiscoveries: [
+      {
+        title: "Water Ice in Permanently Shadowed Craters",
+        year: "2012",
+        summary:
+          "NASA's MESSENGER spacecraft confirmed water ice deposits inside polar craters shielded from sunlight.",
+      },
+      {
+        title: "Global Contraction & Lobate Scarps",
+        year: "2014",
+        summary:
+          "MESSENGER revealed Mercury shrank radially by up to 7 km as its massive iron core cooled.",
+      },
+    ],
+    accentColor: "#94a3b8",
+    texturePath: null,
+    dataSource: "NASA Planetary Fact Sheet",
+    sourceUrl:
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+    visualRadius: 0.45,
+    visualOrbitRadius: 6,
+    visualOrbitSpeed: 1.6,
+  },
+  {
+    slug: "venus",
+    name: "Venus",
+    orderFromSun: 2,
+    category: "Terrestrial",
+    tagline: "Shrouded in Super-Greenhouse Clouds",
+    description:
+      "Venus is Earth's closest planetary neighbor in size and mass, yet a runaway greenhouse atmosphere of carbon dioxide and sulfuric acid clouds makes it the hottest planet in the solar system.",
+    diameterKm: 12104,
+    massKg: "4.867 × 10^24",
+    gravityMs2: 8.87,
+    orbitalPeriodDays: 224.7,
+    rotationPeriodHours: -5832.5,
+    meanTempCelsius: 464,
+    minTempCelsius: 437,
+    maxTempCelsius: 482,
+    distanceFromSunAU: 0.723,
+    distanceFromSunKm: 108208000,
+    axialTiltDeg: 177.36,
+    eccentricity: 0.0067,
+    knownMoonsCount: 0,
+    hasRings: false,
+    atmosphere: [
+      { gas: "Carbon Dioxide (CO2)", percentage: "96.5%" },
+      { gas: "Nitrogen (N2)", percentage: "3.5%" },
+      { gas: "Sulfur Dioxide & Trace Gases", percentage: "<0.1%" },
+    ],
+    notableDiscoveries: [
+      {
+        title: "Magellan Radar Surface Mapping",
+        year: "1994",
+        summary:
+          "NASA's Magellan mapped 98% of Venus's volcanic plains through its thick cloud deck using synthetic aperture radar.",
+      },
+      {
+        title: "Active Volcanic Vent Evidence",
+        year: "2023",
+        summary:
+          "Re-analysis of Magellan radar imagery identified a volcanic vent on Maat Mons that changed shape over eight months.",
+      },
+    ],
+    accentColor: "#f59e0b",
+    texturePath: null,
+    dataSource: "NASA Planetary Fact Sheet",
+    sourceUrl: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+    visualRadius: 0.72,
+    visualOrbitRadius: 9,
+    visualOrbitSpeed: 1.18,
+  },
+  {
+    slug: "earth",
+    name: "Earth",
+    orderFromSun: 3,
+    category: "Terrestrial",
+    tagline: "Our Living Ocean World",
+    description:
+      "Earth is the third planet from the Sun and the only astronomical object known to harbor liquid surface oceans, plate tectonics, and life, protected by a dynamic magnetosphere.",
+    diameterKm: 12742,
+    massKg: "5.972 × 10^24",
+    gravityMs2: 9.8,
+    orbitalPeriodDays: 365.25,
+    rotationPeriodHours: 23.93,
+    meanTempCelsius: 15,
+    minTempCelsius: -89,
+    maxTempCelsius: 56,
+    distanceFromSunAU: 1.0,
+    distanceFromSunKm: 149598023,
+    axialTiltDeg: 23.44,
+    eccentricity: 0.0167,
+    knownMoonsCount: 1,
+    hasRings: false,
+    atmosphere: [
+      { gas: "Nitrogen (N2)", percentage: "78.08%" },
+      { gas: "Oxygen (O2)", percentage: "20.95%" },
+      { gas: "Argon (Ar)", percentage: "0.93%" },
+      { gas: "Carbon Dioxide & Trace", percentage: "0.04%" },
+    ],
+    notableDiscoveries: [
+      {
+        title: "Van Allen Radiation Belts",
+        year: "1958",
+        summary:
+          "Explorer 1 discovered zones of energetic charged particles trapped by Earth's magnetic field.",
+      },
+      {
+        title: "Global Ocean Circulation & Albedo Monitoring",
+        year: "2024",
+        summary:
+          "Continuous NASA/NOAA Earth-observing satellites track sea-level rise, cloud cover, and biosphere health.",
+      },
+    ],
+    accentColor: "#38bdf8",
+    texturePath: null,
+    dataSource: "NASA Planetary Fact Sheet",
+    sourceUrl: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+    visualRadius: 0.78,
+    visualOrbitRadius: 12.5,
+    visualOrbitSpeed: 1.0,
+  },
+  {
+    slug: "mars",
+    name: "Mars",
+    orderFromSun: 4,
+    category: "Terrestrial",
+    tagline: "The Red Planet of Ancient Rivers",
+    description:
+      "Mars is a cold desert world with a thin carbon dioxide atmosphere, polar ice caps, the tallest volcano in the solar system (Olympus Mons), and abundant evidence of ancient liquid water.",
+    diameterKm: 6779,
+    massKg: "6.417 × 10^23",
+    gravityMs2: 3.72,
+    orbitalPeriodDays: 686.98,
+    rotationPeriodHours: 24.62,
+    meanTempCelsius: -65,
+    minTempCelsius: -140,
+    maxTempCelsius: 20,
+    distanceFromSunAU: 1.524,
+    distanceFromSunKm: 227939366,
+    axialTiltDeg: 25.19,
+    eccentricity: 0.0934,
+    knownMoonsCount: 2,
+    hasRings: false,
+    atmosphere: [
+      { gas: "Carbon Dioxide (CO2)", percentage: "95.32%" },
+      { gas: "Nitrogen (N2)", percentage: "2.7%" },
+      { gas: "Argon (Ar)", percentage: "1.6%" },
+      { gas: "Oxygen & Trace", percentage: "0.38%" },
+    ],
+    notableDiscoveries: [
+      {
+        title: "Jezero Crater Ancient Lake Delta",
+        year: "2021",
+        summary:
+          "NASA's Perseverance rover confirmed sedimentary delta deposits formed by an ancient river flowing into a lake.",
+      },
+      {
+        title: "First Powered Flight on Another Planet",
+        year: "2021",
+        summary:
+          "The Ingenuity Mars Helicopter completed 72 flights, proving aerodynamic flight in Mars's ultra-thin atmosphere.",
+      },
+    ],
+    accentColor: "#ef4444",
+    texturePath: null,
+    dataSource: "NASA Planetary Fact Sheet",
+    sourceUrl: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+    visualRadius: 0.56,
+    visualOrbitRadius: 16,
+    visualOrbitSpeed: 0.8,
+  },
+  {
+    slug: "jupiter",
+    name: "Jupiter",
+    orderFromSun: 5,
+    category: "Gas Giant",
+    tagline: "King of Planets & Swirling Storms",
+    description:
+      "Jupiter is the largest planet in our solar system—more than twice as massive as all other planets combined. Its banded ammonia clouds and the Great Red Spot storm have fascinated astronomers for centuries.",
+    diameterKm: 139820,
+    massKg: "1.898 × 10^27",
+    gravityMs2: 24.79,
+    orbitalPeriodDays: 4332.59,
+    rotationPeriodHours: 9.93,
+    meanTempCelsius: -110,
+    minTempCelsius: -145,
+    maxTempCelsius: -108,
+    distanceFromSunAU: 5.204,
+    distanceFromSunKm: 778479000,
+    axialTiltDeg: 3.13,
+    eccentricity: 0.0489,
+    knownMoonsCount: 95,
+    hasRings: true,
+    atmosphere: [
+      { gas: "Hydrogen (H2)", percentage: "89.8%" },
+      { gas: "Helium (He)", percentage: "10.2%" },
+      { gas: "Methane, Ammonia & Water", percentage: "<0.1%" },
+    ],
+    notableDiscoveries: [
+      {
+        title: "Galilean Moons & Subsurface Oceans",
+        year: "1995",
+        summary:
+          "Galileo and Juno missions revealed evidence of deep liquid water oceans beneath Europa and Ganymede.",
+      },
+      {
+        title: "Juno Polar Cyclones",
+        year: "2017",
+        summary:
+          "NASA's Juno spacecraft imaged geometric clusters of massive cyclones at Jupiter's north and south poles.",
+      },
+    ],
+    accentColor: "#fb923c",
+    texturePath: null,
+    dataSource: "NASA Planetary Fact Sheet",
+    sourceUrl:
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+    visualRadius: 1.75,
+    visualOrbitRadius: 22,
+    visualOrbitSpeed: 0.44,
+  },
+  {
+    slug: "saturn",
+    name: "Saturn",
+    orderFromSun: 6,
+    category: "Gas Giant",
+    tagline: "The Jewel of the Solar System",
+    description:
+      "Saturn is a gas giant adorned with the most extensive and luminous ring system in the solar system, composed of billions of water-ice and rocky particles.",
+    diameterKm: 116460,
+    massKg: "5.683 × 10^26",
+    gravityMs2: 10.44,
+    orbitalPeriodDays: 10759.22,
+    rotationPeriodHours: 10.7,
+    meanTempCelsius: -140,
+    minTempCelsius: -178,
+    maxTempCelsius: -130,
+    distanceFromSunAU: 9.583,
+    distanceFromSunKm: 1433530000,
+    axialTiltDeg: 26.73,
+    eccentricity: 0.0565,
+    knownMoonsCount: 146,
+    hasRings: true,
+    atmosphere: [
+      { gas: "Hydrogen (H2)", percentage: "96.3%" },
+      { gas: "Helium (He)", percentage: "3.25%" },
+      { gas: "Methane & Ammonia", percentage: "0.45%" },
+    ],
+    notableDiscoveries: [
+      {
+        title: "Enceladus Water-Ice Plumes",
+        year: "2005",
+        summary:
+          "Cassini discovered hydrothermal geysers erupting from Enceladus's south pole, pointing to a habitable subsurface ocean.",
+      },
+      {
+        title: "North Polar Hexagon Jet Stream",
+        year: "2013",
+        summary:
+          "Cassini captured high-resolution views of Saturn's persistent 30,000-km-wide hexagonal atmospheric wave.",
+      },
+    ],
+    accentColor: "#eab308",
+    texturePath: null,
+    dataSource: "NASA Planetary Fact Sheet",
+    sourceUrl:
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+    visualRadius: 1.48,
+    visualOrbitRadius: 29,
+    visualOrbitSpeed: 0.32,
+  },
+  {
+    slug: "uranus",
+    name: "Uranus",
+    orderFromSun: 7,
+    category: "Ice Giant",
+    tagline: "The Sideways-Rotating Ice Giant",
+    description:
+      "Uranus is an ice giant whose extreme 97.77-degree axial tilt causes it to roll around the Sun on its side. Methane in its upper atmosphere gives it a distinctive cyan-blue hue.",
+    diameterKm: 50724,
+    massKg: "8.681 × 10^25",
+    gravityMs2: 8.69,
+    orbitalPeriodDays: 30688.5,
+    rotationPeriodHours: -17.24,
+    meanTempCelsius: -195,
+    minTempCelsius: -224,
+    maxTempCelsius: -190,
+    distanceFromSunAU: 19.191,
+    distanceFromSunKm: 2870972000,
+    axialTiltDeg: 97.77,
+    eccentricity: 0.0472,
+    knownMoonsCount: 28,
+    hasRings: true,
+    atmosphere: [
+      { gas: "Hydrogen (H2)", percentage: "82.5%" },
+      { gas: "Helium (He)", percentage: "15.2%" },
+      { gas: "Methane (CH4)", percentage: "2.3%" },
+    ],
+    notableDiscoveries: [
+      {
+        title: "Thirteen Faint Dark Rings",
+        year: "1977",
+        summary:
+          "Stellar occultation observations and Voyager 2 confirmed a narrow, dark ring system around Uranus.",
+      },
+      {
+        title: "Infrared Polar Cyclone Detection",
+        year: "2023",
+        summary:
+          "VLA radio observations detected a warm polar cyclone at Uranus's north pole.",
+      },
+    ],
+    accentColor: "#22d3ee",
+    texturePath: null,
+    dataSource: "NASA Planetary Fact Sheet",
+    sourceUrl:
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+    visualRadius: 1.08,
+    visualOrbitRadius: 35,
+    visualOrbitSpeed: 0.22,
+  },
+  {
+    slug: "neptune",
+    name: "Neptune",
+    orderFromSun: 8,
+    category: "Ice Giant",
+    tagline: "Supersonic Winds at the Frontier",
+    description:
+      "Neptune is the most distant major planet in our solar system. Dark, cold, and whipped by supersonic winds exceeding 2,000 km/h, it was the first planet predicted by mathematics before being observed.",
+    diameterKm: 49244,
+    massKg: "1.024 × 10^26",
+    gravityMs2: 11.15,
+    orbitalPeriodDays: 60195,
+    rotationPeriodHours: 16.11,
+    meanTempCelsius: -200,
+    minTempCelsius: -218,
+    maxTempCelsius: -200,
+    distanceFromSunAU: 30.07,
+    distanceFromSunKm: 4498400000,
+    axialTiltDeg: 28.32,
+    eccentricity: 0.0086,
+    knownMoonsCount: 16,
+    hasRings: true,
+    atmosphere: [
+      { gas: "Hydrogen (H2)", percentage: "80.0%" },
+      { gas: "Helium (He)", percentage: "19.0%" },
+      { gas: "Methane (CH4)", percentage: "1.5%" },
+    ],
+    notableDiscoveries: [
+      {
+        title: "Nitrogen Geysers on Triton",
+        year: "1989",
+        summary:
+          "Voyager 2 observed active cryovolcanic nitrogen plumes erupting 8 km high on Neptune's largest moon, Triton.",
+      },
+      {
+        title: "JWST Crisp Ring & Moon Imaging",
+        year: "2022",
+        summary:
+          "The James Webb Space Telescope captured the clearest infrared view of Neptune's faint dust bands in over 30 years.",
+      },
+    ],
+    accentColor: "#3b82f6",
+    texturePath: null,
+    dataSource: "NASA Planetary Fact Sheet",
+    sourceUrl:
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+    visualRadius: 1.05,
+    visualOrbitRadius: 41,
+    visualOrbitSpeed: 0.16,
+  },
+];
