@@ -5,7 +5,7 @@ import { VERIFIED_CELESTIAL_OBJECTS } from "../src/data/moons";
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("Seeding ORBIT PostgreSQL database...");
+  console.log("Seeding ORBIT SQLite database...");
 
   const planetIdBySlug = new Map<string, string>();
 

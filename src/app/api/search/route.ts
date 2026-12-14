@@ -75,7 +75,7 @@ export async function GET(request: Request) {
     try {
       if (filterType === "all" || filterType === "asteroid") {
         const asteroids = await prisma.asteroidEvent.findMany({
-          where: { name: { contains: parsed.data.q, mode: "insensitive" } },
+          where: { name: { contains: parsed.data.q } },
           take: 5,
         });
         for (const neo of asteroids) {
@@ -91,7 +91,7 @@ export async function GET(request: Request) {
 
       if (filterType === "all" || filterType === "image") {
         const images = await prisma.astronomyImage.findMany({
-          where: { title: { contains: parsed.data.q, mode: "insensitive" } },
+          where: { title: { contains: parsed.data.q } },
           take: 5,
         });
         for (const img of images) {

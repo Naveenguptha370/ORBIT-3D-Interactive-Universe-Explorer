@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
@@ -38,12 +38,12 @@ model Account {
   type              String
   provider          String
   providerAccountId String
-  refreshToken      String?  @db.Text
-  accessToken       String?  @db.Text
+  refreshToken      String?
+  accessToken       String?
   expiresAt         Int?
   tokenType         String?
   scope             String?
-  idToken           String?  @db.Text
+  idToken           String?
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 
@@ -73,7 +73,7 @@ model UserPreference {
   theme            String   @default("deep-space")
   reducedMotion    Boolean  @default(false)
   lowPerformance   Boolean  @default(false)
-  soundEnabled     Boolean  @default(false) // Disabled by default per spec
+  soundEnabled     Boolean  @default(false)
   highContrast     Boolean  @default(false)
   showPlanetLabels Boolean  @default(true)
   defaultSimSpeed  Float    @default(1.0)
@@ -88,35 +88,35 @@ model UserPreference {
 // ============================================================================
 
 model Planet {
-  id                   String   @id @default(cuid())
-  slug                 String   @unique
-  name                 String   @unique
-  orderFromSun         Int      @unique
-  category             String   // Terrestrial, Gas Giant, Ice Giant
-  tagline              String
-  description          String   @db.Text
-  diameterKm           Float
-  massKg               String   // Scientific notation string for precision
-  gravityMs2           Float
-  orbitalPeriodDays    Float
-  rotationPeriodHours  Float
-  meanTempCelsius      Float
-  minTempCelsius       Float?
-  maxTempCelsius       Float?
-  distanceFromSunAU    Float
-  distanceFromSunKm    Float
-  axialTiltDeg         Float
-  eccentricity         Float
-  knownMoonsCount      Int
-  hasRings             Boolean  @default(false)
-  atmosphere           Json     // Array of { gas: string, percentage: string }
-  notableDiscoveries   Json     // Array of { title: string, year: string, summary: string }
-  accentColor          String
-  texturePath          String?
-  dataSource           String   // e.g. "NASA Planetary Fact Sheet"
-  sourceUrl            String
-  createdAt            DateTime @default(now())
-  updatedAt            DateTime @updatedAt
+  id                  String   @id @default(cuid())
+  slug                String   @unique
+  name                String   @unique
+  orderFromSun        Int      @unique
+  category            String
+  tagline             String
+  description         String
+  diameterKm          Float
+  massKg              String
+  gravityMs2          Float
+  orbitalPeriodDays   Float
+  rotationPeriodHours Float
+  meanTempCelsius     Float
+  minTempCelsius      Float?
+  maxTempCelsius      Float?
+  distanceFromSunAU   Float
+  distanceFromSunKm   Float
+  axialTiltDeg        Float
+  eccentricity        Float
+  knownMoonsCount     Int
+  hasRings            Boolean  @default(false)
+  atmosphere          Json
+  notableDiscoveries  Json
+  accentColor         String
+  texturePath         String?
+  dataSource          String
+  sourceUrl           String
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
 
   celestialObjects   CelestialObject[]
   favorites          Favorite[]
@@ -127,20 +127,20 @@ model Planet {
 }
 
 model CelestialObject {
-  id                String   @id @default(cuid())
-  slug              String   @unique
-  name              String
-  objectType        String   // Moon, Dwarf Planet, Star, Nebula, Exoplanet
-  parentPlanetId    String?
-  description       String   @db.Text
-  diameterKm        Float?
-  orbitalPeriodDays Float?
+  id                   String   @id @default(cuid())
+  slug                 String   @unique
+  name                 String
+  objectType           String
+  parentPlanetId       String?
+  description          String
+  diameterKm           Float?
+  orbitalPeriodDays    Float?
   distanceFromParentKm Float?
-  discoveredYear    String?
-  dataSource        String
-  sourceUrl         String?
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
+  discoveredYear       String?
+  dataSource           String
+  sourceUrl            String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
 
   parentPlanet       Planet?              @relation(fields: [parentPlanetId], references: [id], onDelete: SetNull)
   favorites          Favorite[]
@@ -157,17 +157,17 @@ model CelestialObject {
 
 model AstronomyImage {
   id           String   @id @default(cuid())
-  externalId   String   @unique // APOD date (YYYY-MM-DD) or NASA Image ID
-  mediaType    String   @default("image") // image, video
+  externalId   String   @unique
+  mediaType    String   @default("image")
   title        String
-  description  String   @db.Text
+  description  String
   imageUrl     String
   hdImageUrl   String?
   thumbnailUrl String?
   captureDate  DateTime
   attribution  String?
-  keywords     String[]
-  source       String   // "NASA APOD" | "NASA Image and Video Library"
+  keywordsJson String   @default("[]")
+  source       String
   sourceUrl    String?
   retrievedAt  DateTime @default(now())
   createdAt    DateTime @default(now())
@@ -180,25 +180,25 @@ model AstronomyImage {
 }
 
 model AsteroidEvent {
-  id                       String   @id @default(cuid())
-  neoReferenceId           String   @unique
-  name                     String
-  nasaJplUrl               String?
-  absoluteMagnitudeH       Float?
-  estimatedDiameterMinKm   Float
-  estimatedDiameterMaxKm   Float
-  isPotentiallyHazardous   Boolean  // Strictly source-provided by NASA NeoWs
-  isSentryObject           Boolean  @default(false)
-  closeApproachDate        DateTime
-  relativeVelocityKmS      Float
-  relativeVelocityKmH      Float
-  missDistanceKm           Float
-  missDistanceLunar        Float
-  orbitingBody             String   @default("Earth")
-  source                   String   @default("NASA NeoWs")
-  retrievedAt              DateTime @default(now())
-  createdAt                DateTime @default(now())
-  updatedAt                DateTime @updatedAt
+  id                     String   @id @default(cuid())
+  neoReferenceId         String   @unique
+  name                   String
+  nasaJplUrl             String?
+  absoluteMagnitudeH     Float?
+  estimatedDiameterMinKm Float
+  estimatedDiameterMaxKm Float
+  isPotentiallyHazardous Boolean
+  isSentryObject         Boolean  @default(false)
+  closeApproachDate      DateTime
+  relativeVelocityKmS    Float
+  relativeVelocityKmH    Float
+  missDistanceKm         Float
+  missDistanceLunar      Float
+  orbitingBody           String   @default("Earth")
+  source                 String   @default("NASA NeoWs")
+  retrievedAt            DateTime @default(now())
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
 
   @@index([closeApproachDate])
   @@index([isPotentiallyHazardous])
@@ -242,7 +242,7 @@ model SavedImage {
 model ExplorationHistory {
   id                String   @id @default(cuid())
   userId            String
-  targetType        String   // "planet" | "celestial_object" | "earth" | "asteroid" | "discovery"
+  targetType        String
   targetSlug        String
   targetName        String
   planetId          String?
@@ -261,7 +261,7 @@ model SearchHistory {
   id          String   @id @default(cuid())
   userId      String
   query       String
-  filterType  String?  // all, planet, moon, asteroid, image
+  filterType  String?
   resultCount Int      @default(0)
   searchedAt  DateTime @default(now())
 
