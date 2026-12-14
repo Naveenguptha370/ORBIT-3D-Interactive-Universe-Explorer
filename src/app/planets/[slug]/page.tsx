@@ -7,6 +7,10 @@ import { VERIFIED_CELESTIAL_OBJECTS } from "@/data/moons";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { Badge } from "@/components/ui/Badge";
 import { PlanetPreview3D } from "@/components/planets/PlanetPreview3D";
+import { AtmosphereChart } from "@/components/planets/AtmosphereChart";
+import { PlanetComparison } from "@/components/planets/PlanetComparison";
+import { FavoritePlanetButton } from "@/components/planets/FavoritePlanetButton";
+import { ExplorationLogger } from "@/components/layout/ExplorationLogger";
 
 export async function generateStaticParams() {
   return VERIFIED_PLANETS.map((planet) => ({ slug: planet.slug }));
@@ -44,13 +48,6 @@ export default async function PlanetDetailPage({
   const moons = VERIFIED_CELESTIAL_OBJECTS.filter(
     (obj) => obj.parentPlanetSlug === planet.slug
   );
-
-  const diameterRatio = earth
-    ? (planet.diameterKm / earth.diameterKm).toFixed(2)
-    : "1.00";
-  const gravityRatio = earth
-    ? (planet.gravityMs2 / earth.gravityMs2).toFixed(2)
-    : "1.00";
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -153,10 +150,10 @@ export default async function PlanetDetailPage({
           </GlassPanel>
 
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
-            <span>
-              Comparison vs. Earth: {diameterRatio}× diameter · {gravityRatio}×
-              gravity
-            </span>
+            <FavoritePlanetButton
+              planetSlug={planet.slug}
+              planetName={planet.name}
+            />
             <a
               href={planet.sourceUrl}
               target="_blank"
@@ -169,24 +166,26 @@ export default async function PlanetDetailPage({
         </div>
       </div>
 
+      <ExplorationLogger
+        targetType="planet"
+        targetSlug={planet.slug}
+        targetName={planet.name}
+      />
+
+      {earth && (
+        <div className="mt-8">
+          <PlanetComparison planet={planet} earth={earth} />
+        </div>
+      )}
+
       {/* Atmosphere & Discoveries */}
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
         <GlassPanel className="p-6">
           <h2 className="font-[family-name:var(--font-space-grotesk)] text-lg font-bold text-white">
             Atmospheric Composition
           </h2>
-          <div className="mt-4 space-y-3">
-            {planet.atmosphere.map((item) => (
-              <div
-                key={item.gas}
-                className="flex items-center justify-between rounded-xl bg-white/5 px-4 py-2.5 text-sm"
-              >
-                <span className="text-slate-200">{item.gas}</span>
-                <span className="font-semibold text-cyan-300">
-                  {item.percentage}
-                </span>
-              </div>
-            ))}
+          <div className="mt-4">
+            <AtmosphereChart items={planet.atmosphere} />
           </div>
         </GlassPanel>
 
