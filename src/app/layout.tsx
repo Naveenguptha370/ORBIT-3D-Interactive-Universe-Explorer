@@ -26,6 +26,18 @@ export const metadata: Metadata = {
   },
   description:
     "Explore Beyond Imagination. Interactive 3D solar system, planetary telemetry, Earth explorer, NASA discoveries, and Near-Earth Object tracking.",
+  openGraph: {
+    title: "ORBIT – 3D Interactive Universe Explorer",
+    description:
+      "Explore Beyond Imagination. Interactive 3D solar system, planetary telemetry, Earth explorer, and NASA live data.",
+    type: "website",
+    siteName: "ORBIT",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ORBIT – 3D Interactive Universe Explorer",
+    description: "Explore Beyond Imagination.",
+  },
 };
 
 export default function RootLayout({
