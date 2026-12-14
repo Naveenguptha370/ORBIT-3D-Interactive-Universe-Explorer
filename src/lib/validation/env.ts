@@ -1,22 +1,18 @@
 import { z } from "zod";
 
-const postgresUrlSchema = z
+const sqliteUrlSchema = z
   .string()
-  .min(1, "PostgreSQL connection URL is required")
-  .refine(
-    (url) => url.startsWith("postgresql://") || url.startsWith("postgres://"),
-    {
-      message:
-        "DATABASE_URL must be a PostgreSQL connection string (postgresql:// or postgres://). SQLite is strictly prohibited.",
-    }
-  );
+  .min(1, "SQLite connection URL is required")
+  .refine((url) => url.startsWith("file:"), {
+    message: "DATABASE_URL must be a valid SQLite file: connection string.",
+  });
 
 export const serverEnvSchema = z.object({
   NODE_ENV: z
     .enum(["development", "test", "production"])
     .default("development"),
-  DATABASE_URL: postgresUrlSchema,
-  TEST_DATABASE_URL: postgresUrlSchema.optional(),
+  DATABASE_URL: sqliteUrlSchema,
+  TEST_DATABASE_URL: sqliteUrlSchema.optional(),
   AUTH_SECRET: z
     .string()
     .min(16, "AUTH_SECRET must be at least 16 characters")
@@ -26,11 +22,6 @@ export const serverEnvSchema = z.object({
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
 
-/**
- * Validates server environment variables on demand.
- * Never throws during static build if optional runtime secrets are absent,
- * while strictly enforcing PostgreSQL-only URLs whenever DATABASE_URL is set.
- */
 export function validateServerEnv(
   env: Record<string, string | undefined> = process.env
 ) {
@@ -38,9 +29,14 @@ export function validateServerEnv(
 }
 
 /**
- * Checks whether a URL is a valid PostgreSQL connection string (never SQLite).
+ * Checks whether a URL is a valid SQLite connection string (file:...).
  */
-export function isValidPostgresUrl(url: string | undefined): boolean {
+export function isValidDatabaseUrl(url: string | undefined): boolean {
   if (!url) return false;
-  return postgresUrlSchema.safeParse(url).success;
+  return sqliteUrlSchema.safeParse(url).success;
 }
+
+/**
+ * Backward-compatible alias during SQLite migration.
+ */
+export const isValidPostgresUrl = isValidDatabaseUrl;
