@@ -3,6 +3,7 @@
 import { useOrbitStore } from "@/store/useOrbitStore";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { Badge } from "@/components/ui/Badge";
+import { ProfileSettingsCard } from "@/components/dashboard/ProfileSettingsCard";
 
 export default function SettingsPage() {
   const lowPerformanceMode = useOrbitStore((s) => s.lowPerformanceMode);
@@ -29,6 +30,7 @@ export default function SettingsPage() {
       </p>
 
       <div className="mt-8 space-y-4">
+        <ProfileSettingsCard />
         <GlassPanel className="flex items-center justify-between gap-4 p-5">
           <div>
             <h2 className="text-sm font-semibold text-white">
