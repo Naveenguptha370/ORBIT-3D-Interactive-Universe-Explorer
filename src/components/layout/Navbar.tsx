@@ -16,6 +16,7 @@ import {
   Telescope,
   X,
 } from "lucide-react";
+import { GlobalSearchModal } from "./GlobalSearchModal";
 
 const NAV_LINKS = [
   { href: "/explore", label: "Solar System", icon: Orbit },
@@ -74,6 +75,8 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <GlobalSearchModal />
+
           <Link
             href="/explore"
             className="hidden rounded-full border border-cyan-400/40 bg-cyan-500/15 px-4 py-1.5 text-xs font-semibold tracking-wider text-cyan-200 uppercase transition hover:bg-cyan-500/25 sm:inline-flex"
