@@ -4,7 +4,7 @@
 
 ## 1. Architectural Overview
 
-ORBIT is a full-stack interactive 3D astronomy platform built on **Next.js (App Router)**, **React**, **TypeScript (strict mode)**, **Three.js / React Three Fiber**, and **PostgreSQL** via **Prisma ORM**.
+ORBIT is a full-stack interactive 3D astronomy platform built on **Next.js (App Router)**, **React**, **TypeScript (strict mode)**, **Three.js / React Three Fiber**, and **SQLite** via **Prisma ORM**.
 
 The application separates concerns into four distinct layers:
 
@@ -23,10 +23,7 @@ The application separates concerns into four distinct layers:
    - Server-side integration with NASA APIs (`APOD`, `Image and Video Library`, `NeoWs`) with explicit source attribution, retrieval timestamps, and PostgreSQL caching.
 
 4. **Persistence Layer (`prisma/`, `src/lib/database`)**
-   - **PostgreSQL** is the exclusive database for development, testing, staging, and production.
-   - **SQLite is strictly prohibited** across all environments.
-   - **Prisma ORM** with **Prisma Migrate** manages schema evolution, foreign keys, indexes, and referential integrity.
-   - Automated tests use an isolated PostgreSQL database (`TEST_DATABASE_URL`).
+   - **SQLite** (`file:./dev.db` / `file:./test.db`) via **Prisma ORM** and **Prisma Migrate** manages schema evolution, foreign keys, indexes, and referential integrity.
 
 ---
 
