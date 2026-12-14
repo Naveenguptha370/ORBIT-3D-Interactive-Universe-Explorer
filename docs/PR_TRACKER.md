@@ -7,7 +7,7 @@
 
 | Phase     | Name                     | PR Range       | Completed | In Progress | Planned |
 | --------- | ------------------------ | -------------- | :-------: | :---------: | :-----: |
-| 1         | Project Foundation       | PR 001–010     |     6     |      1      |    3    |
+| 1         | Project Foundation       | PR 001–010     |     7     |      1      |    2    |
 | 2         | Visual Experience        | PR 011–020     |     0     |      0      |   10    |
 | 3         | 3D Foundation            | PR 021–030     |     0     |      0      |   10    |
 | 4         | Solar System             | PR 031–040     |     0     |      0      |   10    |
@@ -18,7 +18,7 @@
 | 9         | Advanced Functionality   | PR 081–090     |     0     |      0      |   10    |
 | 10        | Quality and Optimization | PR 091–100     |     0     |      0      |   10    |
 | 11        | Production and Release   | PR 101–110     |     0     |      0      |   10    |
-| **Total** | **All Phases**           | **PR 001–110** |   **6**   |    **1**    | **103** |
+| **Total** | **All Phases**           | **PR 001–110** |   **7**   |    **1**    | **102** |
 
 ---
 
@@ -32,8 +32,8 @@
 | PR 004 | Configure Prisma ORM with PostgreSQL schema and database docs                  | `feature/prisma-postgresql-schema` |    1    | Completed   | Prisma Validate & Generate       | Merged (#4)  |
 | PR 005 | Add Zod environment and API validation schemas                                 | `feature/zod-env-validation`       |    1    | Completed   | Format, Typecheck, ESLint, Build | Merged (#5)  |
 | PR 006 | Configure Vitest and React Testing Library with initial unit tests             | `test/vitest-setup`                |    1    | Completed   | Vitest (2 files, 4 tests)        | Merged (#6)  |
-| PR 007 | Add PostgreSQL seed script with verified planet and celestial data             | `feature/prisma-seed-script`       |    1    | In Progress | Pending                          | Not Merged   |
-| PR 008 | Implement `/api/health` endpoint with PostgreSQL connectivity check            | `feature/health-api`               |    0    | Planned     | Pending                          | Not Merged   |
+| PR 007 | Add PostgreSQL seed script with verified planet and celestial data             | `feature/prisma-seed-script`       |    1    | Completed   | Vitest (3 files, 7 tests)        | Merged (#7)  |
+| PR 008 | Build core ORBIT layout shell, typography, and deep-space theme tokens         | `feature/orbit-app-shell`          |    1    | In Progress | Pending                          | Not Merged   |
 | PR 009 | Configure Vitest and React Testing Library with initial unit tests             | `test/vitest-setup`                |    0    | Planned     | Pending                          | Not Merged   |
 | PR 010 | Build core ORBIT layout shell, typography, and deep-space theme tokens         | `feature/orbit-app-shell`          |    0    | Planned     | Pending                          | Not Merged   |
 
