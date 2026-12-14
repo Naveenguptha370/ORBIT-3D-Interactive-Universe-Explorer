@@ -1,0 +1,271 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// Authentication & User Management
+// ============================================================================
+
+model User {
+  id           String   @id @default(cuid())
+  name         String?
+  email        String   @unique
+  passwordHash String?
+  image        String?
+  role         String   @default("EXPLORER")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  accounts           Account[]
+  sessions           Session[]
+  favorites          Favorite[]
+  savedImages        SavedImage[]
+  explorationHistory ExplorationHistory[]
+  searchHistory      SearchHistory[]
+  preference         UserPreference?
+
+  @@index([email])
+}
+
+model Account {
+  id                String   @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refreshToken      String?  @db.Text
+  accessToken       String?  @db.Text
+  expiresAt         Int?
+  tokenType         String?
+  scope             String?
+  idToken           String?  @db.Text
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expires])
+}
+
+model UserPreference {
+  id               String   @id @default(cuid())
+  userId           String   @unique
+  theme            String   @default("deep-space")
+  reducedMotion    Boolean  @default(false)
+  lowPerformance   Boolean  @default(false)
+  soundEnabled     Boolean  @default(false) // Disabled by default per spec
+  highContrast     Boolean  @default(false)
+  showPlanetLabels Boolean  @default(true)
+  defaultSimSpeed  Float    @default(1.0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ============================================================================
+// Astronomical Catalog (Verified Scientific Data)
+// ============================================================================
+
+model Planet {
+  id                   String   @id @default(cuid())
+  slug                 String   @unique
+  name                 String   @unique
+  orderFromSun         Int      @unique
+  category             String   // Terrestrial, Gas Giant, Ice Giant
+  tagline              String
+  description          String   @db.Text
+  diameterKm           Float
+  massKg               String   // Scientific notation string for precision
+  gravityMs2           Float
+  orbitalPeriodDays    Float
+  rotationPeriodHours  Float
+  meanTempCelsius      Float
+  minTempCelsius       Float?
+  maxTempCelsius       Float?
+  distanceFromSunAU    Float
+  distanceFromSunKm    Float
+  axialTiltDeg         Float
+  eccentricity         Float
+  knownMoonsCount      Int
+  hasRings             Boolean  @default(false)
+  atmosphere           Json     // Array of { gas: string, percentage: string }
+  notableDiscoveries   Json     // Array of { title: string, year: string, summary: string }
+  accentColor          String
+  texturePath          String?
+  dataSource           String   // e.g. "NASA Planetary Fact Sheet"
+  sourceUrl            String
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  celestialObjects   CelestialObject[]
+  favorites          Favorite[]
+  explorationHistory ExplorationHistory[]
+
+  @@index([orderFromSun])
+  @@index([category])
+}
+
+model CelestialObject {
+  id                String   @id @default(cuid())
+  slug              String   @unique
+  name              String
+  objectType        String   // Moon, Dwarf Planet, Star, Nebula, Exoplanet
+  parentPlanetId    String?
+  description       String   @db.Text
+  diameterKm        Float?
+  orbitalPeriodDays Float?
+  distanceFromParentKm Float?
+  discoveredYear    String?
+  dataSource        String
+  sourceUrl         String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  parentPlanet       Planet?              @relation(fields: [parentPlanetId], references: [id], onDelete: SetNull)
+  favorites          Favorite[]
+  explorationHistory ExplorationHistory[]
+
+  @@index([objectType])
+  @@index([parentPlanetId])
+  @@index([name])
+}
+
+// ============================================================================
+// Cached External NASA API Data (With Source & Retrieval Timestamp)
+// ============================================================================
+
+model AstronomyImage {
+  id           String   @id @default(cuid())
+  externalId   String   @unique // APOD date (YYYY-MM-DD) or NASA Image ID
+  mediaType    String   @default("image") // image, video
+  title        String
+  description  String   @db.Text
+  imageUrl     String
+  hdImageUrl   String?
+  thumbnailUrl String?
+  captureDate  DateTime
+  attribution  String?
+  keywords     String[]
+  source       String   // "NASA APOD" | "NASA Image and Video Library"
+  sourceUrl    String?
+  retrievedAt  DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  savedBy SavedImage[]
+
+  @@index([source, captureDate(sort: Desc)])
+  @@index([captureDate(sort: Desc)])
+}
+
+model AsteroidEvent {
+  id                       String   @id @default(cuid())
+  neoReferenceId           String   @unique
+  name                     String
+  nasaJplUrl               String?
+  absoluteMagnitudeH       Float?
+  estimatedDiameterMinKm   Float
+  estimatedDiameterMaxKm   Float
+  isPotentiallyHazardous   Boolean  // Strictly source-provided by NASA NeoWs
+  isSentryObject           Boolean  @default(false)
+  closeApproachDate        DateTime
+  relativeVelocityKmS      Float
+  relativeVelocityKmH      Float
+  missDistanceKm           Float
+  missDistanceLunar        Float
+  orbitingBody             String   @default("Earth")
+  source                   String   @default("NASA NeoWs")
+  retrievedAt              DateTime @default(now())
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+
+  @@index([closeApproachDate])
+  @@index([isPotentiallyHazardous])
+  @@index([name])
+}
+
+// ============================================================================
+// User Activity: Favorites, Saved Images, Exploration & Search History
+// ============================================================================
+
+model Favorite {
+  id                String   @id @default(cuid())
+  userId            String
+  planetId          String?
+  celestialObjectId String?
+  note              String?
+  createdAt         DateTime @default(now())
+
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planet          Planet?          @relation(fields: [planetId], references: [id], onDelete: Cascade)
+  celestialObject CelestialObject? @relation(fields: [celestialObjectId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, planetId])
+  @@unique([userId, celestialObjectId])
+  @@index([userId, createdAt(sort: Desc)])
+}
+
+model SavedImage {
+  id               String   @id @default(cuid())
+  userId           String
+  astronomyImageId String
+  createdAt        DateTime @default(now())
+
+  user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  astronomyImage AstronomyImage @relation(fields: [astronomyImageId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, astronomyImageId])
+  @@index([userId, createdAt(sort: Desc)])
+}
+
+model ExplorationHistory {
+  id                String   @id @default(cuid())
+  userId            String
+  targetType        String   // "planet" | "celestial_object" | "earth" | "asteroid" | "discovery"
+  targetSlug        String
+  targetName        String
+  planetId          String?
+  celestialObjectId String?
+  visitedAt         DateTime @default(now())
+
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planet          Planet?          @relation(fields: [planetId], references: [id], onDelete: SetNull)
+  celestialObject CelestialObject? @relation(fields: [celestialObjectId], references: [id], onDelete: SetNull)
+
+  @@index([userId, visitedAt(sort: Desc)])
+  @@index([targetType, targetSlug])
+}
+
+model SearchHistory {
+  id          String   @id @default(cuid())
+  userId      String
+  query       String
+  filterType  String?  // all, planet, moon, asteroid, image
+  resultCount Int      @default(0)
+  searchedAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, searchedAt(sort: Desc)])
+}
