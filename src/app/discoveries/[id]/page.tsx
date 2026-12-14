@@ -4,6 +4,7 @@ import { ArrowLeft, Calendar, ExternalLink } from "lucide-react";
 import { searchNasaImages } from "@/lib/api/nasa";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { Badge } from "@/components/ui/Badge";
+import { SaveDiscoveryButton } from "@/components/astronomy/SaveDiscoveryButton";
 
 export const metadata: Metadata = {
   title: "Discovery Detail",
@@ -61,6 +62,15 @@ export default async function DiscoveryDetailPage({
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-xs text-slate-400">
+            <SaveDiscoveryButton
+              externalId={item.externalId}
+              title={item.title}
+              description={item.description}
+              imageUrl={item.imageUrl}
+              captureDate={item.captureDate}
+              attribution={item.attribution}
+              source={item.source}
+            />
             <span>Attribution: {item.attribution}</span>
             <a
               href={`https://images.nasa.gov/details/${encodeURIComponent(item.externalId)}`}
