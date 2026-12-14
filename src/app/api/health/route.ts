@@ -1,7 +1,20 @@
 import { NextResponse } from "next/server";
+import { prisma } from "@/lib/database/prisma";
+import { isValidPostgresUrl } from "@/lib/validation/env";
 
 export async function GET() {
-  const isDatabaseConfigured = Boolean(process.env.DATABASE_URL);
+  const postgresConfigured = isValidPostgresUrl(process.env.DATABASE_URL);
+  let databaseStatus: "connected" | "not_configured" | "unreachable" =
+    postgresConfigured ? "unreachable" : "not_configured";
+
+  if (postgresConfigured) {
+    try {
+      await prisma.$queryRaw`SELECT 1`;
+      databaseStatus = "connected";
+    } catch {
+      databaseStatus = "unreachable";
+    }
+  }
 
   return NextResponse.json(
     {
@@ -10,7 +23,8 @@ export async function GET() {
       tagline: "Explore Beyond Imagination.",
       database: {
         provider: "postgresql",
-        configured: isDatabaseConfigured,
+        configured: postgresConfigured,
+        status: databaseStatus,
       },
       timestamp: new Date().toISOString(),
     },
