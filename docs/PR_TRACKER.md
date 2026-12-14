@@ -7,7 +7,7 @@
 
 | Phase     | Name                     | PR Range       | Completed | In Progress | Planned |
 | --------- | ------------------------ | -------------- | :-------: | :---------: | :-----: |
-| 1         | Project Foundation       | PR 001–010     |     1     |      1      |    8    |
+| 1         | Project Foundation       | PR 001–010     |     2     |      1      |    7    |
 | 2         | Visual Experience        | PR 011–020     |     0     |      0      |   10    |
 | 3         | 3D Foundation            | PR 021–030     |     0     |      0      |   10    |
 | 4         | Solar System             | PR 031–040     |     0     |      0      |   10    |
@@ -18,7 +18,7 @@
 | 9         | Advanced Functionality   | PR 081–090     |     0     |      0      |   10    |
 | 10        | Quality and Optimization | PR 091–100     |     0     |      0      |   10    |
 | 11        | Production and Release   | PR 101–110     |     0     |      0      |   10    |
-| **Total** | **All Phases**           | **PR 001–110** |   **1**   |    **1**    | **108** |
+| **Total** | **All Phases**           | **PR 001–110** |   **2**   |    **1**    | **107** |
 
 ---
 
@@ -27,8 +27,9 @@
 | PR #   | PR Title                                                                       | Branch Name                        | Commits | Status      | Tests Completed                | Merge Status |
 | ------ | ------------------------------------------------------------------------------ | ---------------------------------- | :-----: | ----------- | ------------------------------ | ------------ |
 | PR 001 | Initialize Next.js App Router, TypeScript, Tailwind CSS, and project structure | `feature/project-foundation`       |    1    | Completed   | TypeScript, ESLint, Next Build | Merged (#1)  |
-| PR 002 | Configure Prettier, ESLint strict rules, and TypeScript compiler checks        | `chore/code-quality-tooling`       |    1    | In Progress | Pending                        | Not Merged   |
-| PR 004 | Add GitHub Actions CI workflow, PR template, and contributing guide            | `chore/github-workflows`           |    0    | Planned     | Pending                        | Not Merged   |
+| PR 002 | Configure Prettier, ESLint strict rules, and TypeScript compiler checks        | `chore/code-quality-tooling`       |    1    | Completed   | Typecheck, ESLint, Prettier    | Merged (#2)  |
+| PR 003 | Add GitHub Actions CI workflow, PR template, and contributing guide            | `chore/github-workflows`           |    1    | In Progress | Pending                        | Not Merged   |
+| PR 004 | Add system architecture documentation and 110-PR tracker                       | `docs/architecture-and-tracker`    |    0    | Planned     | Pending                        | Not Merged   |
 | PR 005 | Configure Prisma ORM with PostgreSQL schema and database docs                  | `feature/prisma-postgresql-schema` |    0    | Planned     | Pending                        | Not Merged   |
 | PR 006 | Add Zod environment and API validation schemas                                 | `feature/zod-env-validation`       |    0    | Planned     | Pending                        | Not Merged   |
 | PR 007 | Add PostgreSQL seed script with verified planet and celestial data             | `feature/prisma-seed-script`       |    0    | Planned     | Pending                        | Not Merged   |
