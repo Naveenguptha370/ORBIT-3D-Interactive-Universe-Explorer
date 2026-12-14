@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Orbitron, Space_Grotesk } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { MotionProvider } from "@/components/layout/MotionProvider";
+import { NebulaBackdrop } from "@/components/ui/NebulaBackdrop";
 import "./globals.css";
 
 const inter = Inter({
@@ -51,9 +53,12 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${orbitron.variable} dark h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-[#020612] text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-100">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <MotionProvider>
+          <NebulaBackdrop />
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );
