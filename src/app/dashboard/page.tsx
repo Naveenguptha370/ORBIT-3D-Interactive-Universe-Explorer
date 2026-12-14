@@ -14,6 +14,8 @@ import { GlassPanel } from "@/components/ui/GlassPanel";
 import { Badge } from "@/components/ui/Badge";
 import { ExplorationHistoryList } from "@/components/dashboard/ExplorationHistoryList";
 import { SavedImagesList } from "@/components/dashboard/SavedImagesList";
+import { DashboardApodWidget } from "@/components/dashboard/DashboardApodWidget";
+import { DashboardAsteroidsWidget } from "@/components/dashboard/DashboardAsteroidsWidget";
 
 export const metadata: Metadata = {
   title: "Mission Dashboard",
@@ -161,6 +163,11 @@ export default async function DashboardPage() {
             </Link>
           );
         })}
+      </div>
+
+      <div className="mt-8 grid gap-5 lg:grid-cols-2">
+        <DashboardApodWidget />
+        <DashboardAsteroidsWidget />
       </div>
 
       {user && (
