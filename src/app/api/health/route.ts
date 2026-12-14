@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/database/prisma";
-import { isValidPostgresUrl } from "@/lib/validation/env";
+import { isValidDatabaseUrl } from "@/lib/validation/env";
 
 export async function GET() {
-  const postgresConfigured = isValidPostgresUrl(process.env.DATABASE_URL);
+  const sqliteConfigured = isValidDatabaseUrl(process.env.DATABASE_URL);
   let databaseStatus: "connected" | "not_configured" | "unreachable" =
-    postgresConfigured ? "unreachable" : "not_configured";
+    sqliteConfigured ? "unreachable" : "not_configured";
 
-  if (postgresConfigured) {
+  if (sqliteConfigured) {
     try {
       await prisma.$queryRaw`SELECT 1`;
       databaseStatus = "connected";
@@ -22,8 +22,8 @@ export async function GET() {
       service: "orbit",
       tagline: "Explore Beyond Imagination.",
       database: {
-        provider: "postgresql",
-        configured: postgresConfigured,
+        provider: "sqlite",
+        configured: sqliteConfigured,
         status: databaseStatus,
       },
       timestamp: new Date().toISOString(),
