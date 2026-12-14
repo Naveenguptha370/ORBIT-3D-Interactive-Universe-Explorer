@@ -205,25 +205,24 @@ function PlanetNode({ planet, planetPositionsRef }: PlanetNodeProps) {
           )}
         </group>
 
-        {showLabels && (
-          <Html
-            position={[0, planet.visualRadius + 0.65, 0]}
-            center
-            distanceFactor={26}
+        <Html
+          position={[0, planet.visualRadius + 0.65, 0]}
+          center
+          distanceFactor={26}
+          style={{ visibility: showLabels ? "visible" : "hidden" }}
+        >
+          <button
+            type="button"
+            onClick={() => selectPlanet(planet.slug)}
+            className={`rounded-full border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap backdrop-blur-md transition ${
+              isSelected
+                ? "border-cyan-300 bg-cyan-500/30 text-white"
+                : "border-white/15 bg-[#020612]/75 text-slate-200 hover:border-cyan-400/50"
+            }`}
           >
-            <button
-              type="button"
-              onClick={() => selectPlanet(planet.slug)}
-              className={`rounded-full border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap backdrop-blur-md transition ${
-                isSelected
-                  ? "border-cyan-300 bg-cyan-500/30 text-white"
-                  : "border-white/15 bg-[#020612]/75 text-slate-200 hover:border-cyan-400/50"
-              }`}
-            >
-              {planet.name}
-            </button>
-          </Html>
-        )}
+            {planet.name}
+          </button>
+        </Html>
       </group>
     </>
   );
