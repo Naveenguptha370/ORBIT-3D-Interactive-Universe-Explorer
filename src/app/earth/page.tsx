@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { EarthExplorer } from "@/components/earth/EarthExplorer";
+import { ExplorationLogger } from "@/components/layout/ExplorationLogger";
 
 export const metadata: Metadata = {
   title: "Earth Explorer",
@@ -8,5 +9,14 @@ export const metadata: Metadata = {
 };
 
 export default function EarthPage() {
-  return <EarthExplorer />;
+  return (
+    <>
+      <ExplorationLogger
+        targetType="earth"
+        targetSlug="earth"
+        targetName="Earth Explorer"
+      />
+      <EarthExplorer />
+    </>
+  );
 }
