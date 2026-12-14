@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ORBIT – 3D Interactive Universe Explorer
 
-## Getting Started
+> **Explore Beyond Imagination.**
 
-First, run the development server:
+ORBIT is a full-stack interactive 3D astronomy platform built with **Next.js (App Router)**, **React**, **TypeScript**, **Three.js / React Three Fiber**, **Tailwind CSS**, **Zustand**, **Zod**, and **PostgreSQL** via **Prisma ORM**.
+
+## Core Modules
+
+- **Landing Page (`/`)**: Lazy-loaded 3D solar system hero, featured planets, and NASA discovery previews.
+- **3D Solar System Explorer (`/explore`)**: Sun + all 8 planets with orbital paths, Saturn/Uranus rings, focus mode, speed multiplier, pause/resume, labels, and illustrative-scale notice.
+- **Planet Explorer (`/planets`, `/planets/[slug]`)**: Individual telemetry pages for all 8 planets with interactive 3D previews, physical metrics, atmospheres, moons, and NASA source citations.
+- **Earth Explorer (`/earth`)**: 3D rotating Earth with procedural day/night GLSL shader, night lights, clouds, atmospheric glow, and orbiting Moon.
+- **Astronomy Discovery Center (`/discoveries`, `/discoveries/[id]`)**: NASA APOD spotlight and NASA Image & Video Library search with PostgreSQL caching.
+- **Asteroid Tracker (`/asteroids`)**: NASA NeoWs Near-Earth Object feed with close-approach dates, diameter charts, velocity, miss distance, and source-provided hazard classifications.
+- **Global Search (`Ctrl+K`)**: Instant search across planets, moons, cached asteroids, and NASA images.
+- **User Accounts, Dashboard, Favorites & Settings**: `/login`, `/register`, `/dashboard`, `/favorites`, `/settings`.
+
+## Database Policy (PostgreSQL Exclusive)
+
+**PostgreSQL is mandatory and non-negotiable.** SQLite is strictly prohibited across development, testing, staging, and production.
+
+See [docs/DATABASE.md](./docs/DATABASE.md) for local setup, migrations, seeding, and `pg_dump`/`pg_restore` backup & recovery instructions.
+
+## Local Development
 
 ```bash
+# 1. Install dependencies
+npm install --legacy-peer-deps
+
+# 2. Configure environment variables
+cp .env.example .env
+# Edit .env with your PostgreSQL DATABASE_URL, AUTH_SECRET, and NASA_API_KEY
+
+# 3. Generate Prisma Client, run migrations, and seed verified planet data
+npx prisma generate
+npx prisma migrate dev --name init
+npx prisma db seed
+
+# 4. Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Verification Commands
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run typecheck
+npm run lint
+npm run format:check
+npm test
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Documentation
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [System Architecture](./docs/ARCHITECTURE.md)
+- [PostgreSQL Database Guide](./docs/DATABASE.md)
+- [Deployment Guide](./docs/DEPLOYMENT.md)
+- [Implementation Tracker](./docs/PR_TRACKER.md)
+- [Contributing Guide](./CONTRIBUTING.md)
