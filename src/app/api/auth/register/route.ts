@@ -8,6 +8,7 @@ import {
   signSessionToken,
 } from "@/lib/auth/session";
 import { isValidPostgresUrl } from "@/lib/validation/env";
+import { checkRateLimit, getClientIp } from "@/lib/api/rateLimit";
 
 const registerSchema = z.object({
   name: z.string().trim().min(2).max(60),
@@ -16,6 +17,15 @@ const registerSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const limit = checkRateLimit(`register:${ip}`, 10, 60_000);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: "Too many registration attempts. Please try again shortly." },
+      { status: 429 }
+    );
+  }
+
   if (!isValidPostgresUrl(process.env.DATABASE_URL)) {
     return NextResponse.json(
       { error: "PostgreSQL database is not configured." },
