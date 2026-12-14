@@ -2,15 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import {
-  Eye,
-  EyeOff,
-  Pause,
-  Play,
-  RotateCcw,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { Eye, EyeOff, Pause, Play, RotateCcw, Sparkles, X } from "lucide-react";
 import { VERIFIED_PLANETS } from "@/data/planets";
 import { useOrbitStore } from "@/store/useOrbitStore";
 import { GlassPanel } from "@/components/ui/GlassPanel";

@@ -17,7 +17,9 @@ describe("FavoritePlanetButton", () => {
     fireEvent.click(screen.getByRole("button", { name: /Save Planet/i }));
 
     await waitFor(() => {
-      expect(screen.getByText("Sign in to save favorites.")).toBeInTheDocument();
+      expect(
+        screen.getByText("Sign in to save favorites.")
+      ).toBeInTheDocument();
     });
   });
 });

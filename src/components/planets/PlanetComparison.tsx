@@ -9,9 +9,9 @@ interface PlanetComparisonProps {
 export function PlanetComparison({ planet, earth }: PlanetComparisonProps) {
   const diameterRatio = (planet.diameterKm / earth.diameterKm).toFixed(2);
   const gravityRatio = (planet.gravityMs2 / earth.gravityMs2).toFixed(2);
-  const yearRatio = (planet.orbitalPeriodDays / earth.orbitalPeriodDays).toFixed(
-    2
-  );
+  const yearRatio = (
+    planet.orbitalPeriodDays / earth.orbitalPeriodDays
+  ).toFixed(2);
 
   return (
     <GlassPanel className="p-6">

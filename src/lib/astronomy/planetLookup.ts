@@ -1,5 +1,8 @@
 import { VERIFIED_PLANETS, type PlanetRecord } from "@/data/planets";
-import { VERIFIED_CELESTIAL_OBJECTS, type CelestialObjectSeed } from "@/data/moons";
+import {
+  VERIFIED_CELESTIAL_OBJECTS,
+  type CelestialObjectSeed,
+} from "@/data/moons";
 
 export function getPlanetBySlug(slug: string): PlanetRecord | undefined {
   return VERIFIED_PLANETS.find((p) => p.slug === slug);

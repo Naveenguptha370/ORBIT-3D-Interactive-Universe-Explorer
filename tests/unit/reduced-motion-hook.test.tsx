@@ -49,14 +49,11 @@ describe("useSystemReducedMotion", () => {
     expect(listeners).toHaveLength(1);
 
     act(() => {
-      listeners[0]({ matches: false } as MediaQueryListEvent);
+      listeners[0]?.({ matches: false } as MediaQueryListEvent);
     });
     expect(useOrbitStore.getState().reducedMotion).toBe(false);
 
     unmount();
-    expect(removeEventListenerSpy).toHaveBeenCalledWith(
-      "change",
-      listeners[0]
-    );
+    expect(removeEventListenerSpy).toHaveBeenCalledWith("change", listeners[0]);
   });
 });

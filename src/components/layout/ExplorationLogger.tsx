@@ -4,11 +4,7 @@ import { useEffect } from "react";
 
 interface ExplorationLoggerProps {
   targetType:
-    | "planet"
-    | "celestial_object"
-    | "earth"
-    | "asteroid"
-    | "discovery";
+    "planet" | "celestial_object" | "earth" | "asteroid" | "discovery";
   targetSlug: string;
   targetName: string;
 }

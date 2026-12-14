@@ -15,7 +15,9 @@ describe("SettingsPage", () => {
   it("defaults ambient audio to off and toggles reduced-motion", () => {
     render(<SettingsPage />);
 
-    const audio = screen.getByLabelText("Ambient Space Audio") as HTMLInputElement;
+    const audio = screen.getByLabelText(
+      "Ambient Space Audio"
+    ) as HTMLInputElement;
     expect(audio.checked).toBe(false);
 
     const reduced = screen.getByLabelText("Reduced Motion Mode");

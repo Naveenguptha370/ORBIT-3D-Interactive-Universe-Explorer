@@ -47,7 +47,9 @@ export function SavedImagesList() {
 
   if (!loaded) {
     return (
-      <p className="text-xs text-slate-400">Loading saved astronomy images...</p>
+      <p className="text-xs text-slate-400">
+        Loading saved astronomy images...
+      </p>
     );
   }
 

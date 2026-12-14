@@ -30,7 +30,9 @@ describe("AsteroidDetailDrawer", () => {
     );
 
     expect(screen.getByText("99942 Apophis")).toBeInTheDocument();
-    expect(screen.getByText("Potentially Hazardous (NASA)")).toBeInTheDocument();
+    expect(
+      screen.getByText("Potentially Hazardous (NASA)")
+    ).toBeInTheDocument();
     fireEvent.click(screen.getByLabelText("Close asteroid drawer"));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
