@@ -12,6 +12,8 @@ import { getSessionUser } from "@/lib/auth/session";
 import { VERIFIED_PLANETS } from "@/data/planets";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { Badge } from "@/components/ui/Badge";
+import { ExplorationHistoryList } from "@/components/dashboard/ExplorationHistoryList";
+import { SavedImagesList } from "@/components/dashboard/SavedImagesList";
 
 export const metadata: Metadata = {
   title: "Mission Dashboard",
@@ -160,6 +162,23 @@ export default async function DashboardPage() {
           );
         })}
       </div>
+
+      {user && (
+        <div className="mt-10 grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 className="mb-3 font-[family-name:var(--font-space-grotesk)] text-lg font-bold text-white">
+              Recently Explored
+            </h2>
+            <ExplorationHistoryList />
+          </div>
+          <div className="lg:col-span-7">
+            <h2 className="mb-3 font-[family-name:var(--font-space-grotesk)] text-lg font-bold text-white">
+              Saved Astronomy Images
+            </h2>
+            <SavedImagesList />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
