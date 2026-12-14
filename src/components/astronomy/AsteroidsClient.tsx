@@ -11,6 +11,8 @@ import {
 import { type AsteroidEventItem } from "@/lib/api/neows";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { Badge } from "@/components/ui/Badge";
+import { computeAsteroidStats } from "@/lib/astronomy/asteroidStats";
+import { AsteroidDetailDrawer } from "./AsteroidDetailDrawer";
 
 export function AsteroidsClient() {
   const [asteroids, setAsteroids] = useState<AsteroidEventItem[]>([]);
@@ -21,6 +23,8 @@ export function AsteroidsClient() {
   const [hazardFilter, setHazardFilter] = useState<"all" | "true" | "false">(
     "all"
   );
+  const [selectedAsteroid, setSelectedAsteroid] =
+    useState<AsteroidEventItem | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -65,13 +69,9 @@ export function AsteroidsClient() {
     });
   }, [asteroids, hazardFilter, query]);
 
-  const hazardousCount = asteroids.filter(
-    (a) => a.isPotentiallyHazardous
-  ).length;
-  const closest = asteroids.reduce<AsteroidEventItem | null>(
-    (min, cur) => (!min || cur.missDistanceKm < min.missDistanceKm ? cur : min),
-    null
-  );
+  const stats = useMemo(() => computeAsteroidStats(asteroids), [asteroids]);
+  const hazardousCount = stats.hazardousCount;
+  const closest = stats.closestApproach;
 
   const maxDiameter = Math.max(
     0.01,
@@ -255,22 +255,34 @@ export function AsteroidsClient() {
                 </div>
               </dl>
 
-              {neo.nasaJplUrl && (
-                <div className="mt-3 flex justify-end">
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedAsteroid(neo)}
+                  className="text-xs font-medium text-cyan-300 hover:text-cyan-200"
+                >
+                  Inspect Telemetry →
+                </button>
+                {neo.nasaJplUrl && (
                   <a
                     href={neo.nasaJplUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-cyan-300 hover:text-cyan-200"
+                    className="inline-flex items-center gap-1 text-xs text-slate-300 hover:text-white"
                   >
                     NASA JPL Small-Body DB <ExternalLink className="h-3 w-3" />
                   </a>
-                </div>
-              )}
+                )}
+              </div>
             </GlassPanel>
           ))}
         </div>
       )}
+
+      <AsteroidDetailDrawer
+        asteroid={selectedAsteroid}
+        onClose={() => setSelectedAsteroid(null)}
+      />
     </div>
   );
 }
