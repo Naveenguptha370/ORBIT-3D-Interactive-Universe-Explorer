@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   Eye,
   EyeOff,
-  Info,
   Pause,
   Play,
   RotateCcw,
@@ -16,6 +15,7 @@ import { VERIFIED_PLANETS } from "@/data/planets";
 import { useOrbitStore } from "@/store/useOrbitStore";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { Badge } from "@/components/ui/Badge";
+import { ScaleNoticeBanner } from "./ScaleNoticeBanner";
 
 const SpaceCanvas = dynamic(
   () => import("./SpaceCanvas").then((mod) => mod.SpaceCanvas),
@@ -60,15 +60,7 @@ export function SolarSystemExplorer() {
       {/* Top Left Scale Disclaimer & Planet Quick Selector */}
       <div className="pointer-events-none absolute top-4 left-4 right-4 z-10 flex flex-wrap items-start justify-between gap-3">
         <GlassPanel className="pointer-events-auto max-w-md px-4 py-3">
-          <div className="flex items-center gap-2">
-            <Badge variant="amber">Illustrative Simulation</Badge>
-            <span className="text-xs text-slate-400">8 Planets + Sun</span>
-          </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-            <Info className="mr-1 inline h-3.5 w-3.5 text-cyan-300" />
-            Planetary sizes, orbital radii, and speeds are visually scaled for
-            3D legibility and are <strong>not to physical scale</strong>.
-          </p>
+          <ScaleNoticeBanner />
           <div className="mt-2.5 flex flex-wrap gap-1.5">
             {VERIFIED_PLANETS.map((planet) => (
               <button
