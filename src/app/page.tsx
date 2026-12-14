@@ -22,8 +22,8 @@ export default function Home() {
         </p>
 
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">
-          Interactive 3D Astronomy Platform powered by Next.js, Three.js,
-          NASA Open APIs, and PostgreSQL.
+          Interactive 3D Astronomy Platform powered by Next.js, Three.js, NASA
+          Open APIs, and PostgreSQL.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
